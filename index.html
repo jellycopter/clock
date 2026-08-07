@@ -30,6 +30,82 @@
     inset -1px 0 0 rgba(255,255,255,.13);
   --cast:0 24px 60px rgba(0,0,0,.58),0 3px 12px rgba(0,0,0,.4);
 }
+/* ══════════ PAPER SKIN ══════════
+   Drawn from the wallpaper: cream ground, ink line, watercolour birds in coral,
+   leaf green, dusty blue and mustard. Overlaps multiply the way washes do on paper. */
+html[data-skin="paper"]{
+  --ink:#2F2B26; --ink2:rgba(47,43,38,.64); --ink3:rgba(47,43,38,.42);
+  --glass:rgba(255,253,246,.58); --glass2:rgba(255,253,246,.42);
+  --hair:rgba(120,105,85,.22); --sep:rgba(120,105,85,.16);
+  --tint:linear-gradient(152deg,rgba(255,255,255,.82),rgba(255,253,246,.46) 44%,rgba(255,255,255,.66));
+  --blur:blur(26px) saturate(135%) brightness(1.02);
+  --rimblur:blur(7px) saturate(150%) brightness(1.12);
+  --lip:
+    inset 0 1.2px 0 rgba(255,255,255,.95),
+    inset 0 -1.2px 0 rgba(120,100,80,.14),
+    inset 1px 0 0 rgba(255,255,255,.6),
+    inset -1px 0 0 rgba(255,255,255,.6);
+  --cast:0 18px 44px rgba(96,78,54,.2),0 3px 10px rgba(96,78,54,.14);
+  --dot1:#8C8375; --dot2:#4A443C;
+}
+html[data-skin="paper"] body{background:#F3EDDD}
+html[data-skin="paper"] .sheet{
+  background:linear-gradient(168deg,rgba(255,254,248,.9),rgba(253,248,236,.72) 46%,rgba(255,255,255,.82));
+  box-shadow:inset 0 1.4px 0 rgba(255,255,255,.95),inset 1px 0 0 rgba(255,255,255,.5),
+             inset -1px 0 0 rgba(255,255,255,.5),0 -22px 70px rgba(90,72,50,.28)}
+html[data-skin="paper"] .group{background:rgba(255,253,246,.52);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 .5px rgba(120,105,85,.16)}
+html[data-skin="paper"] .seg{background:rgba(120,105,85,.14);box-shadow:inset 0 1px 3px rgba(96,78,54,.14)}
+html[data-skin="paper"] .seg button.sel{background:rgba(255,255,255,.94);color:#2F2B26;
+  box-shadow:0 2px 6px rgba(96,78,54,.18)}
+html[data-skin="paper"] .tg{background:rgba(120,105,85,.24);box-shadow:inset 0 1px 2px rgba(96,78,54,.2)}
+html[data-skin="paper"] .tg.on{background:var(--accent);box-shadow:inset 0 1px 2px rgba(0,0,0,.18)}
+html[data-skin="paper"] #tabs{box-shadow:inset 0 0 0 .5px var(--hair),0 8px 22px rgba(96,78,54,.16)}
+html[data-skin="paper"] #tabpill{background:linear-gradient(163deg,rgba(255,255,255,.95),rgba(255,255,255,.7));
+  -webkit-backdrop-filter:brightness(1.06) saturate(1.1);backdrop-filter:brightness(1.06) saturate(1.1);
+  box-shadow:inset 0 1.4px 0 #fff,inset 0 0 0 .5px rgba(120,105,85,.2),0 4px 12px rgba(96,78,54,.22)}
+html[data-skin="paper"] #scrim{background:rgba(90,72,50,.28)}
+html[data-skin="paper"] .btn,html[data-skin="paper"] .lax button,html[data-skin="paper"] .labtn,
+html[data-skin="paper"] .chips button,html[data-skin="paper"] .days button,
+html[data-skin="paper"] .arow .edit{background:rgba(255,253,246,.62);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 .5px rgba(120,105,85,.18)}
+html[data-skin="paper"] .lax button svg,html[data-skin="paper"] .labtn svg{stroke:#2F2B26}
+html[data-skin="paper"] .btn.pri,html[data-skin="paper"] .days button.on,
+html[data-skin="paper"] .chips button.sel,html[data-skin="paper"] .labtn.go{color:#FFFBF2}
+html[data-skin="paper"] .labtn.go svg{stroke:#FFFBF2}
+html[data-skin="paper"] .picker{background:rgba(120,105,85,.1);
+  box-shadow:inset 0 2px 8px rgba(96,78,54,.16),inset 0 0 0 .5px rgba(120,105,85,.14)}
+html[data-skin="paper"] .fade{background:linear-gradient(180deg,rgba(247,242,230,.92),rgba(247,242,230,0) 34%,rgba(247,242,230,0) 66%,rgba(247,242,230,.92))}
+html[data-skin="paper"] .band{background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.55) 55%,rgba(255,255,255,.75));
+  box-shadow:inset 0 1.4px 0 #fff,inset 0 0 0 .5px rgba(120,105,85,.2),0 4px 14px rgba(96,78,54,.16)}
+html[data-skin="paper"] .gtrack{background:rgba(120,105,85,.2);box-shadow:inset 0 2px 6px rgba(96,78,54,.24)}
+html[data-skin="paper"] .gknob{background:radial-gradient(142% 142% at 32% 20%,#fff,#fbf7ec 52%,#efe7d6);
+  box-shadow:inset 0 1.5px 0 #fff,inset 0 0 0 .6px rgba(120,105,85,.24),0 6px 16px rgba(96,78,54,.3)}
+html[data-skin="paper"] #grain{mix-blend-mode:multiply;opacity:.09}
+html[data-skin="paper"] #vignette{background:radial-gradient(140% 105% at 50% 42%,transparent 54%,rgba(140,116,78,.07) 84%,rgba(140,116,78,.13))}
+html[data-skin="paper"] #field b{mix-blend-mode:multiply}
+html[data-skin="paper"] .bd{mix-blend-mode:multiply;opacity:.94}
+html[data-skin="paper"] .bcol .d1{background:#B9AC97}
+html[data-skin="paper"] .bsec{mix-blend-mode:multiply;opacity:.94}
+html[data-skin="paper"] #ring{background:#F3EDDD}
+html[data-skin="paper"] #rtime{background:linear-gradient(172deg,#2F2B26 6%,rgba(47,43,38,.72) 54%,#2F2B26 96%);
+  -webkit-background-clip:text;background-clip:text;filter:none}
+html[data-skin="paper"] #knob i{background:#2F2B26}
+html[data-skin="paper"]{--dot2g:radial-gradient(120% 120% at 34% 26%,#6B6357,#4A443C 46%,#332F29)}
+html[data-skin="paper"] #edgeBg{stroke:rgba(96,78,54,.16)}
+html[data-skin="paper"] #tbg{stroke:rgba(96,78,54,.18)}
+html[data-skin="paper"] .tnum,html[data-skin="paper"] #colon{
+  background:linear-gradient(174deg,#2F2B26 4%,rgba(47,43,38,.7) 48%,#2F2B26 82%);
+  -webkit-background-clip:text;background-clip:text;filter:none}
+/* leaf sprigs, lifted from the wallpaper's line work */
+#sprig{position:fixed;inset:0;z-index:1;pointer-events:none;display:none}
+html[data-skin="paper"] #sprig{display:block}
+#sprig svg{position:absolute;stroke:#6F8A56;fill:none;stroke-width:2.2;
+  stroke-linecap:round;stroke-linejoin:round;opacity:.32}
+#sprig .s1{top:-2%;left:-3%;width:34vmin;transform:rotate(6deg)}
+#sprig .s2{bottom:-4%;right:-3%;width:38vmin;transform:rotate(184deg)}
+#sprig .s3{top:38%;right:-6%;width:24vmin;transform:rotate(96deg);opacity:.2}
+
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:#000}
 body{
@@ -185,10 +261,10 @@ html[data-glass="lite"] #tabpill{-webkit-backdrop-filter:none!important;backdrop
 .bcol i{position:absolute;display:block;border-radius:50%}
 .bcol i.beat{animation-name:dotpulse!important;animation-duration:.72s!important;
   animation-timing-function:cubic-bezier(.2,1.4,.35,1)!important;animation-iteration-count:1!important}
-.bcol .d1{width:.175em;height:.175em;left:-.0875em;top:20%;background:#C6C6C8;
+.bcol .d1{width:.175em;height:.175em;left:-.0875em;top:20%;background:var(--dot1,#C6C6C8);
   animation:orb1 24s ease-in-out infinite}
 .bcol .d2{width:.19em;height:.19em;left:-.095em;top:57%;
-  background:radial-gradient(120% 120% at 34% 26%,#fff,#e9e9ee 46%,#b6b6c0);
+  background:var(--dot2g,radial-gradient(120% 120% at 34% 26%,#fff,#e9e9ee 46%,#b6b6c0));
   animation:orb2 27s ease-in-out infinite}
 @keyframes orb1{0%,100%{transform:translate(0,0)}50%{transform:translate(.012em,-.008em)}}
 @keyframes orb2{0%,100%{transform:translate(0,0)}50%{transform:translate(-.011em,.01em)}}
@@ -590,6 +666,14 @@ html[data-glass="lite"] #tabpill{-webkit-backdrop-filter:none!important;backdrop
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="wash" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.028 0.041" numOctaves="3" seed="11" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="4.5" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="washDot" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="3" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="3.4" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
   <filter id="lens" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
     <feImage preserveAspectRatio="none" x="0" y="0" width="100%" height="100%" result="map"
       href="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='x' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='rgb(0,0,0)'/%3E%3Cstop offset='0.34' stop-color='rgb(128,0,0)'/%3E%3Cstop offset='0.66' stop-color='rgb(128,0,0)'/%3E%3Cstop offset='1' stop-color='rgb(255,0,0)'/%3E%3C/linearGradient%3E%3ClinearGradient id='y' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='rgb(0,0,0)'/%3E%3Cstop offset='0.34' stop-color='rgb(0,128,0)'/%3E%3Cstop offset='0.66' stop-color='rgb(0,128,0)'/%3E%3Cstop offset='1' stop-color='rgb(0,255,0)'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' fill='url(%23x)'/%3E%3Crect width='100' height='100' fill='url(%23y)' style='mix-blend-mode:screen'/%3E%3C/svg%3E"/>
@@ -669,6 +753,16 @@ html[data-glass="lite"] #tabpill{-webkit-backdrop-filter:none!important;backdrop
     <stop offset="1" stop-color="#fff" stop-opacity="1"/>
   </linearGradient></defs>
   <path id="edgeBg"/><path id="edgeFg"/></svg>
+<div id="sprig">
+  <svg class="s1" viewBox="0 0 200 200"><path d="M12 8c26 26 44 58 54 96"/>
+    <path d="M30 34c16-6 30-2 40 10-14 6-30 3-40-10zM46 62c17-4 31 2 39 15-15 5-30 0-39-15zM62 94c17-2 30 5 37 19-15 3-30-4-37-19z"/>
+    <path d="M22 26C8 30 2 40 4 52c12-2 19-12 18-26zM38 56c-14 3-21 13-19 25 12-2 20-12 19-25z"/></svg>
+  <svg class="s2" viewBox="0 0 200 200"><path d="M18 14c30 22 52 54 66 96"/>
+    <path d="M36 40c18-7 33-2 44 12-16 6-33 2-44-12zM54 72c18-5 33 2 43 17-17 4-33-2-43-17zM72 108c18-3 32 6 40 21-17 3-33-5-40-21z"/>
+    <path d="M28 32C12 36 5 47 8 60c13-2 21-13 20-28z"/></svg>
+  <svg class="s3" viewBox="0 0 200 160"><path d="M10 20c34 8 62 30 84 62"/>
+    <path d="M30 26c14-10 28-9 40 2-13 9-28 8-40-2zM56 42c14-9 28-7 39 4-13 8-28 6-39-4z"/></svg>
+</div>
 <div id="grain"></div>
 <div id="hint" class="g"></div>
 
@@ -766,6 +860,11 @@ html[data-glass="lite"] #tabpill{-webkit-backdrop-filter:none!important;backdrop
   <div class="grab"></div>
   <div class="shead"><button class="ghost" id="st-close">Done</button><h2>Display</h2><button class="r ghost" id="st-full">Full screen</button></div>
   <div class="sbody">
+    <div class="ghead">Skin</div>
+    <div class="group">
+      <div class="seg" id="st-skin" style="margin:14px 16px"><button data-v="midnight">Midnight</button><button data-v="paper">Paper</button></div>
+    </div>
+
     <div class="ghead">Accent</div>
     <div class="group"><div class="sw" id="st-accent"></div></div>
 
@@ -860,6 +959,8 @@ const db={get(k,d){try{const v=localStorage.getItem("clk3_"+k);return v===null?d
           set(k,v){try{localStorage.setItem("clk3_"+k,JSON.stringify(v))}catch(e){}}};
 
 const ACCENTS=["#FF9F0A","#FF375F","#0A84FF","#30D158","#BF5AF2","#64D2FF","#FFFFFF"];
+/* pulled from the wallpaper: parrot red, leaf, dusty blue, mustard, plum, ink */
+const ACCENTS_PAPER=["#C4503C","#6F8A56","#5E7FA6","#D3A03C","#8A5A78","#3F6B5E","#2F2B26"];
 const SOUNDS=["Sunrise","Cascade","Lantern","Signal"];
 const SNOOZES=[1,5,9,15];
 
@@ -867,7 +968,7 @@ const S={
   accent:db.get("accent","#0A84FF"), weight:db.get("weight",200),
   h24:db.get("h24",1), secs:db.get("secs",0), date:db.get("date",1), ticks:db.get("ticks",1),
   glow:db.get("glow",1), grain:db.get("grain",1), style:db.get("style","bloom"), lite:db.get("lite",0),
-  sp:db.get("sp",0), sptint:db.get("sptint",1),
+  sp:db.get("sp",0), sptint:db.get("sptint",1), skin:db.get("skin","midnight"),
   bmode:db.get("bmode","clock"), level:db.get("level",100),
   wake:db.get("wake",1), drift:db.get("drift",1),
   alarms:db.get("alarms",[]),
@@ -1314,7 +1415,8 @@ function ambientTint(){
   const base=hourHue(x), ah=hexHsl(S.accent).h, sat=hexHsl(S.accent).s<10?0:62;
   // the hour sets the mood; one blob stays on the accent so the theme is still present
   const f=$("#field").children;
-  const col=(hu,l)=> sat? "hsl("+((hu%360+360)%360).toFixed(0)+" "+sat+"% "+l+"%)" : "hsl(0 0% "+(l+10)+"%)";
+  const pale=S.skin==="paper";
+  const col=(hu,l)=> sat? "hsl("+((hu%360+360)%360).toFixed(0)+" "+(pale?sat-18:sat)+"% "+(pale?l+22:l)+"%)" : "hsl(0 0% "+(l+(pale?34:10))+"%)";
   if(f[0]) f[0].style.background=col(base,46);
   if(f[1]) f[1].style.background=col(base+34,40);
   if(f[2]) f[2].style.background=col(ah,44);
@@ -1415,9 +1517,21 @@ function hexHsl(hex){
 }
 const BD=["#b0","#b1","#b2","#b3"];
 let lastBloomMin=-1;
+/* Analogous scheme: four hues inside a 68 degree sweep either side of the accent,
+   held at one pastel saturation with alternating lightness so no digit shouts. */
+const PAPER_HUES=[-30,-10,14,38], PAPER_L=[70,63,72,65];
 function bloomPalette(){
+  if(S.skin==="paper"){
+    const {h,s}=hexHsl(S.accent);
+    const grey=s<12;
+    const col=(dh,l)=> grey ? "hsl(34 12% "+l+"%)"
+                            : "hsl("+(((h+dh)%360+360)%360).toFixed(0)+" 52% "+l+"%)";
+    BD.forEach((id,i)=>{ $(id).style.color=col(PAPER_HUES[i],PAPER_L[i]); });
+    $("#bsec").style.color=col(46,77);
+    return;
+  }
   const {h,s}=hexHsl(S.accent);
-  const L=[40,60,43,63], HU=[-7,4,-4,8];
+  const L=S.skin==="paper"?[46,60,49,64]:[40,60,43,63], HU=[-7,4,-4,8];
   const col=(l,hu)=> s<10 ? "hsl(0 0% "+(l+12)+"%)"
                           : "hsl("+(h+hu)+" "+Math.min(96,Math.max(70,s))+"% "+l+"%)";
   BD.forEach((id,i)=>{ $(id).style.color=col(L[i],HU[i]); });
@@ -1785,7 +1899,7 @@ function seg(sel,key,cast,after){
 }
 function renderAccents(){
   const w=$("#st-accent"); w.innerHTML="";
-  ACCENTS.forEach(c=>{ const b=document.createElement("button");
+  (S.skin==="paper"?ACCENTS_PAPER:ACCENTS).forEach(c=>{ const b=document.createElement("button");
     b.style.background="linear-gradient(180deg,"+c+",color-mix(in srgb,"+c+" 78%,#000))";
     b.className=(c===S.accent)?"sel":"";
     b.onclick=()=>{ S.accent=c; db.set("accent",c); buzz(6); applySettings(); renderAccents(); renderFace(new Date(),true); };
@@ -1795,6 +1909,9 @@ function applySettings(){
   document.documentElement.style.setProperty("--accent",S.accent);
   document.documentElement.style.setProperty("--w",S.weight);
   document.documentElement.dataset.glass=S.lite?"lite":"full";
+  document.documentElement.dataset.skin=S.skin;
+  document.querySelector('meta[name=theme-color]').setAttribute("content",S.skin==="paper"?"#F3EDDD":"#000000");
+  $$("#st-skin button").forEach(b=>b.classList.toggle("sel",S.skin===b.dataset.v));
   const bloom=S.style==="bloom";
   $("#tw").classList.toggle("stack",S.style==="stacked");
   $("#tw").style.display=bloom?"none":"flex";
@@ -2060,6 +2177,11 @@ sizeEdge();
 paintTicks();
 S.alarms.forEach(a=>a.next=a.on?nextOcc(a,Date.now()):null);
 renderAccents(); buildTimerPicker(); buildAlarmPicker();
+seg("#st-skin","skin",String,()=>{
+  const list=S.skin==="paper"?ACCENTS_PAPER:ACCENTS;
+  if(!list.includes(S.accent)){ S.accent=list[0]; db.set("accent",S.accent); }
+  renderAccents(); applySettings(); renderFace(new Date(),true);
+});
 seg("#st-style","style",String); seg("#st-weight","weight",Number);
 seg("#st-bmode","bmode",String,()=>{ if(S.bmode==="sensor") sensorStart(); else sensorStop(); });
 toggle("#st-h24","h24",()=>{ renderAlarms(); buildAlarmPicker(); });
