@@ -110,9 +110,9 @@ html[data-glass="lite"] #tabpill{-webkit-backdrop-filter:none!important;backdrop
 #edge{position:fixed;inset:0;z-index:4;pointer-events:none;opacity:0;
   transition:opacity .6s cubic-bezier(.4,0,.2,1)}
 #edge.on{opacity:1}
-#edgeBg{fill:none;stroke:rgba(255,255,255,.1);stroke-width:7}
-#edgeFg{fill:none;stroke:var(--accent);stroke-width:7;stroke-linecap:round;
-  filter:drop-shadow(0 0 10px var(--accent)) drop-shadow(0 0 3px var(--accent))}
+#edgeBg{fill:none;stroke:rgba(255,255,255,.11);stroke-width:8}
+#edgeFg{fill:none;stroke:url(#edgeGrad);stroke-width:8;stroke-linecap:round;
+  filter:drop-shadow(0 0 12px var(--accent)) drop-shadow(0 0 4px var(--accent))}
 #grain{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-size:180px}
@@ -662,7 +662,13 @@ html[data-glass="lite"] #tabpill{-webkit-backdrop-filter:none!important;backdrop
   </section>
 </div>
 
-<svg id="edge" aria-hidden="true"><path id="edgeBg"/><path id="edgeFg"/></svg>
+<svg id="edge" aria-hidden="true">
+  <defs><linearGradient id="edgeGrad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="var(--accent)" stop-opacity=".72"/>
+    <stop offset=".45" stop-color="var(--accent)" stop-opacity=".92"/>
+    <stop offset="1" stop-color="#fff" stop-opacity="1"/>
+  </linearGradient></defs>
+  <path id="edgeBg"/><path id="edgeFg"/></svg>
 <div id="grain"></div>
 <div id="hint" class="g"></div>
 
@@ -1221,7 +1227,13 @@ async function spPoll(){
       {headers:{Authorization:"Bearer "+SP.tok}});
     if(r.status===204){ SP.track=null; SP.playing=false; spStatus("Connected, nothing playing"); clearTint(); renderNP(); return; }
     if(r.status===401){ SP.tok=null; return; }
-    if(!r.ok){ spStatus("Spotify error "+r.status); return; }
+    if(!r.ok){
+      spStatus("Spotify error "+r.status);
+      try{ const e=await r.json();
+        spNote("Spotify said: "+((e.error&&e.error.message)||"no message")+
+          (r.status===403?" — a 403 usually means this account is not on the app's allowlist (Dashboard → User Management), or the app owner's account is not Premium, which development-mode apps require.":""));
+      }catch(_){ spNote("Spotify returned "+r.status+" with no message body."); }
+      return; }
     const j=await r.json();
     const it=j.item;
     if(!it){ SP.track=null; renderNP(); return; }
@@ -1284,8 +1296,32 @@ function tintFromArt(url){
   };
   im.src=url;
 }
+/* the field drifts through the day: warm at dawn, cool at noon, violet at dusk,
+   deep indigo overnight, always pulled part-way back toward the chosen accent */
+const DAY_HUE=[[0,248],[5,268],[7,28],[10,196],[14,204],[17,22],[20,300],[24,248]];
+function hourHue(x){
+  for(let i=0;i<DAY_HUE.length-1;i++){
+    const [a,ha]=DAY_HUE[i],[b,hb]=DAY_HUE[i+1];
+    if(x>=a&&x<=b){ const f=(x-a)/(b-a);
+      let d=hb-ha; if(d>180)d-=360; if(d<-180)d+=360;
+      return (ha+d*f+360)%360; }
+  }
+  return 248;
+}
+function ambientTint(){
+  if(!S.glow || $("#field").classList.contains("tinted")) return;
+  const d=new Date(), x=d.getHours()+d.getMinutes()/60;
+  const base=hourHue(x), ah=hexHsl(S.accent).h, sat=hexHsl(S.accent).s<10?0:62;
+  // the hour sets the mood; one blob stays on the accent so the theme is still present
+  const f=$("#field").children;
+  const col=(hu,l)=> sat? "hsl("+((hu%360+360)%360).toFixed(0)+" "+sat+"% "+l+"%)" : "hsl(0 0% "+(l+10)+"%)";
+  if(f[0]) f[0].style.background=col(base,46);
+  if(f[1]) f[1].style.background=col(base+34,40);
+  if(f[2]) f[2].style.background=col(ah,44);
+  if(f[3]) f[3].style.background=col(base-42,38);
+}
 function clearTint(){ [...$("#field").children].forEach(e=>e.style.background="");
-  $("#field").classList.remove("tinted"); }
+  $("#field").classList.remove("tinted"); ambientTint(); }
 function spStart(){
   clearInterval(SP.poll);
   if(!S.sp){ clearTint(); renderNP(); return; }
@@ -1768,6 +1804,7 @@ function applySettings(){
   $("#pane").classList.toggle("bare",bloom);
   $("#wrow").style.display=bloom?"none":"block";
   if(bloom) bloomPalette();
+  ambientTint();
   $("#datestr").classList.toggle("hide",!S.date);
   $("#secs").classList.toggle("hide",!S.secs);
   $("#ring60").classList.toggle("hide",!S.ticks);
@@ -1891,12 +1928,13 @@ let edgeLen=0;
 function sizeEdge(){
   const vv=window.visualViewport;
   const w=Math.round(vv?vv.width:innerWidth), h=Math.round(vv?vv.height:innerHeight);
-  const pad=11, r=Math.min(46,Math.min(w,h)*.06);
+  const pad=11, padB=Math.max(pad, 22+(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--safe"))||0));
+  const r=Math.min(46,Math.min(w,h)*.06);
   const svg=$("#edge"), bg=$("#edgeBg"), fg=$("#edgeFg");
   svg.style.height=h+"px";
   svg.setAttribute("viewBox","0 0 "+w+" "+h);
   svg.setAttribute("width",w); svg.setAttribute("height",h);
-  const L=pad, T=pad, Rt=w-pad, B=h-pad, cx=w/2;
+  const L=pad, T=pad, Rt=w-pad, B=h-padB, cx=w/2;
   const d=[
     "M",cx,T,                       // start at top centre
     "H",Rt-r, "A",r,r,0,0,1,Rt,T+r, // top-right corner
@@ -1948,7 +1986,8 @@ function renderEdge(){
 }
 
 /* ═══ LIVE CHIPS ═══ */
-const PLAY='<path d="M7 4.5l12 7.5-12 7.5z"/>', PAUSE='<path d="M8 5v14M16 5v14"/>';
+const PLAY='<path d="M7 4.5l12 7.5-12 7.5z"/>', PAUSE='<path d="M8 5v14M16 5v14"/>',
+      LAP='<path d="M12 4v8l5 3"/><circle cx="12" cy="12" r="9"/>', CROSS='<path d="M6 6l12 12M18 6L6 18"/>';
 function setIcon(sel,d){ const b=$(sel).querySelector("svg");
   if(b.dataset.d!==d){ b.dataset.d=d; b.innerHTML=d; } }
 function renderChips(){
@@ -1980,7 +2019,9 @@ function renderChips(){
     cS.querySelector(".laring").classList.toggle("beatring",SW.running);
     setIcon("#laSplay",SW.running?PAUSE:PLAY);
     $("#laSplay").classList.toggle("go",!SW.running);
-    $("#laSlap").style.opacity=SW.running?1:.4;
+    setIcon("#laSlap",SW.running?LAP:CROSS);
+    $("#laSlap").classList.toggle("warn",!SW.running);
+    $("#laSlap").style.opacity=1;
   }
   $("#live").classList.toggle("hide",!tOn&&!sOn);
 }
@@ -1993,7 +2034,10 @@ $("#laTstop").onclick=e=>{ e.stopPropagation(); stopRingAnims(); buzz(12);
   $$("#tm-presets button").forEach(b=>b.classList.remove("sel"));
   renderTimer(); renderChips(); };
 $("#laSplay").onclick=e=>{ e.stopPropagation(); $("#sw-go").onclick(); renderChips(); };
-$("#laSlap").onclick=e=>{ e.stopPropagation(); if(SW.running){ $("#sw-lap").onclick(); renderChips(); } };
+$("#laSlap").onclick=e=>{ e.stopPropagation();
+  if(SW.running){ $("#sw-lap").onclick(); }
+  else { $("#sw-reset").onclick(); }
+  renderChips(); };
 
 /* ═══ MAIN LOOP ═══ */
 let lastM=-1;
@@ -2003,7 +2047,7 @@ function loop(){
   if(sheet==="stopwatch") renderStop();
   if(!sheet){ renderChips(); renderNP(); }
   renderEdge();
-  if(d.getMinutes()!==lastM){ lastM=d.getMinutes(); updateNext(); applyBright(); }
+  if(d.getMinutes()!==lastM){ lastM=d.getMinutes(); updateNext(); applyBright(); ambientTint(); }
   requestAnimationFrame(loop);
 }
 setInterval(()=>{ if(document.hidden){ checkAlarms(Date.now()); tickTimer(Date.now()); } },1000);
